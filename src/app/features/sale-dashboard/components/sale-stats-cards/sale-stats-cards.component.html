@@ -1,0 +1,41 @@
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+    <p-card styleClass="h-full border-0 shadow-xl bg-gradient-to-br from-violet-50 via-white to-violet-100 dark:from-violet-950 dark:via-violet-900 dark:to-violet-950">
+        <div class="flex flex-col gap-2 p-5">
+            <span class="text-sm font-semibold uppercase tracking-[0.24em] text-violet-700 dark:text-violet-300">Total Target Amount</span>
+            <span class="text-3xl font-semibold font-sans text-violet-800 dark:text-violet-100">
+                {{ formatCompact(store.dashboardStats().totalTargetAmount) }}
+            </span>
+            <span class="text-sm text-violet-600 dark:text-violet-200">Based on selected filters</span>
+        </div>
+    </p-card>
+
+    <p-card styleClass="h-full border-0 shadow-xl bg-gradient-to-br from-sky-50 via-white to-sky-100 dark:from-sky-950 dark:via-sky-900 dark:to-sky-950">
+        <div class="flex flex-col gap-2 p-5">
+            <span class="text-sm font-semibold uppercase tracking-[0.24em] text-sky-700 dark:text-sky-300">Total Sale Amount</span>
+            <span class="text-3xl font-semibold font-sans text-sky-800 dark:text-sky-100">
+                {{ formatCompact(store.dashboardStats().totalAmount) }}
+            </span>
+            <span class="text-sm text-sky-600 dark:text-sky-200">Live sales total across filtered data</span>
+        </div>
+    </p-card>
+
+    <p-card styleClass="h-full border-0 shadow-xl bg-gradient-to-br from-emerald-50 via-white to-emerald-100 dark:from-emerald-950 dark:via-emerald-900 dark:to-emerald-950">
+        <div class="flex flex-col gap-3 p-5">
+            <span class="text-xs font-semibold uppercase tracking-[0.24em] text-emerald-700 dark:text-emerald-300">Total Items</span>
+            <span class="text-3xl font-bold text-emerald-800 dark:text-emerald-100">
+                {{ store.dashboardStats().totalItems }}
+            </span>
+            <span class="text-sm text-emerald-600 dark:text-emerald-200">Unique products in the current selection</span>
+        </div>
+    </p-card>
+
+    <p-card styleClass="h-full border-0 shadow-xl bg-gradient-to-br from-amber-50 via-white to-amber-100 dark:from-amber-950 dark:via-amber-900 dark:to-amber-950">
+        <div class="flex flex-col gap-3 p-5">
+            <span class="text-xs font-semibold uppercase tracking-[0.24em] text-amber-700 dark:text-amber-300">Achievement</span>
+            <span class="text-3xl font-bold text-amber-800 dark:text-amber-100">
+                {{ store.dashboardStats().achievementRate }}%
+            </span>
+            <span class="text-sm text-amber-600 dark:text-amber-200">Sales achievement vs target</span>
+        </div>
+    </p-card>
+</div>

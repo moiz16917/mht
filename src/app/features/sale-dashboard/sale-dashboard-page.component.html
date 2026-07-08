@@ -1,0 +1,31 @@
+<div class="min-h-screen bg-gray-50 dark:bg-gray-900 p-4 md:p-8">
+    <div class="mx-auto">
+        <!-- Header -->
+        <header class="mb-4 welcome-animation">
+            <div class="flex flex-col gap-2">
+                <h1 class="text-3xl font-bold text-gray-900 dark:text-white">Welcome back, {{ userName() || '' }}</h1>
+                <p class="text-gray-500 dark:text-gray-400 mt-1">Overview of company sales performance and trends</p>
+            </div>
+        </header>
+
+        <!-- Stats -->
+        <app-sale-stats-cards />
+       
+            <!-- Filters -->
+          <app-sale-filters-panel />
+          
+        <!-- Charts Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-2 mb-6">
+            <app-sale-item-chart />     
+            <app-item-table />
+            <app-sale-year-chart />
+            <app-sale-month-chart />
+        </div>
+
+        <!-- Table -->
+        <div class="mb-6">
+            <app-sale-sales-table />
+        </div>
+
+    </div>
+</div>

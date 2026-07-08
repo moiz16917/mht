@@ -1,0 +1,24 @@
+<div class="bg-white dark:bg-gray-800 p-4 rounded-lg shadow mb-2 flex flex-wrap gap-4 items-center">
+    <div class="flex flex-col gap-1 min-w-[200px]">
+        <label class="text-sm font-medium text-gray-700 dark:text-gray-300">Years</label>
+        <p-multiSelect [options]="yearOptions()" [(ngModel)]="selectedYears" (onChange)="onFilterChange()"
+            placeholder="Select Years" display="chip" optionLabel="label" optionValue="value"
+            [style]="{'width':'100%'}" size="small" />
+
+    </div>
+
+    <div class="flex flex-col gap-1 min-w-[200px]">
+        <label class="text-sm font-medium text-gray-700 dark:text-gray-300">Months</label>
+        <p-multiSelect [options]="monthOptions" [(ngModel)]="selectedMonths" (onChange)="onFilterChange()"
+            placeholder="Select Months" display="chip" optionLabel="label" optionValue="value"
+            [style]="{'width':'100%'}" size="small" />
+    </div>
+
+    <div class="flex flex-col gap-1 min-w-[200px]">
+        <label class="text-sm font-medium text-gray-700 dark:text-gray-300">Items</label>
+        <p-multiSelect [options]="itemOptions()" [(ngModel)]="selectedItems" (onChange)="onFilterChange()"
+            placeholder="Select Items" display="chip" optionLabel="itemTitle" optionValue="itemId"
+            [style]="{'width':'100%'}" size="small" />
+    </div>
+
+</div>

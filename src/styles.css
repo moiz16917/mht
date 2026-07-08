@@ -1,0 +1,55 @@
+/* ─── View Transitions ──────────────────────────── */
+
+/* Cross-fade + subtle slide-up for page navigation */
+::view-transition-old(root) {
+    animation:
+        vt-fade-out 0.25s ease-in both,
+        vt-slide-down 0.25s ease-in both;
+}
+
+::view-transition-new(root) {
+    animation:
+        vt-fade-in 0.35s ease-out 0.1s both,
+        vt-slide-up 0.35s ease-out 0.1s both;
+}
+
+@keyframes vt-fade-out {
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes vt-fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes vt-slide-up {
+    from {
+        transform: translateY(12px);
+    }
+
+    to {
+        transform: translateY(0);
+    }
+}
+
+@keyframes vt-slide-down {
+    to {
+        transform: translateY(-8px);
+    }
+}
+
+/* Reduce motion preference — skip animations */
+@media (prefers-reduced-motion: reduce) {
+
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+        animation-duration: 0s !important;
+    }
+}

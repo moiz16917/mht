@@ -1,0 +1,116 @@
+<div
+  class="flex flex-col gap-4 rounded-2xl border border-slate-200/80 bg-gradient-to-br from-slate-50 via-white to-cyan-50/40 p-4 shadow-sm dark:border-slate-800 dark:from-slate-950 dark:via-slate-900 dark:to-cyan-950/25 md:p-5">
+  <!-- KPI strip -->
+  <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+    <p-card styleClass="border-0 shadow-md ring-1 ring-slate-200/70 dark:ring-slate-700 bg-white/90 dark:bg-slate-900/80 backdrop-blur-sm">
+      <div class="flex flex-col gap-1 p-1">
+        <span class="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">Periods</span>
+        <span class="text-2xl font-bold tabular-nums text-slate-900 dark:text-slate-50">
+          {{ monthKpis().rowCount | number:'1.0-0' }}
+        </span>
+      </div>
+    </p-card>
+    <p-card
+      styleClass="border-0 shadow-md ring-1 ring-slate-200/70 dark:ring-slate-700 bg-gradient-to-br from-emerald-50 to-white dark:from-emerald-950/40 dark:to-slate-900/80 backdrop-blur-sm border-l-4 !border-l-emerald-500">
+      <div class="flex flex-col gap-1 p-1">
+        <span class="text-xs font-medium uppercase tracking-wide text-emerald-800/80 dark:text-emerald-200/90">Total amount</span>
+        <span class="text-xl font-bold tabular-nums text-emerald-800 dark:text-emerald-200 md:text-2xl">
+          {{ formatValue(monthKpis().totalAmount) }}
+        </span>
+      </div>
+    </p-card>
+    <p-card
+      styleClass="border-0 shadow-md ring-1 ring-slate-200/70 dark:ring-slate-700 bg-gradient-to-br from-cyan-50 to-white dark:from-cyan-950/40 dark:to-slate-900/80 backdrop-blur-sm border-l-4 !border-l-cyan-500">
+      <div class="flex flex-col gap-1 p-1">
+        <span class="text-xs font-medium uppercase tracking-wide text-cyan-800/80 dark:text-cyan-200/90">Total quantity</span>
+        <span class="text-xl font-bold tabular-nums text-cyan-800 dark:text-cyan-200 md:text-2xl">
+          {{ formatValue(monthKpis().totalQty) }}
+        </span>
+      </div>
+    </p-card>
+  </div>
+
+  <p-card
+    styleClass="w-full overflow-hidden border-0 shadow-lg ring-1 ring-slate-200/80 dark:ring-slate-700 bg-white/95 dark:bg-slate-900/90 backdrop-blur-sm">
+    <ng-template pTemplate="header">
+      <div class="flex flex-col gap-2 border-b border-slate-100 bg-gradient-to-r from-slate-50/90 to-cyan-50/35 px-4 py-4 dark:border-slate-800 dark:from-slate-900/90 dark:to-cyan-950/25 sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex items-start gap-3">
+          <span
+            class="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-cyan-700 text-white shadow-md shadow-cyan-700/25 dark:bg-cyan-600">
+            <svg lucideCalendar class="shrink-0" [size]="18" aria-hidden="true" />
+          </span>
+          <div>
+            <h2 class="text-base font-semibold text-slate-900 dark:text-slate-100">Overall sales summary</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400">
+              Month-by-month totals for all items, updated dynamically by filters.
+            </p>
+          </div>
+        </div>
+        <span
+          class="inline-flex w-fit items-center rounded-md bg-white/80 px-2.5 py-1 text-xs font-medium text-slate-700 ring-1 ring-slate-200 dark:bg-slate-800/80 dark:text-slate-200 dark:ring-slate-600">
+          <svg lucideFilter class="mr-1.5 shrink-0 text-slate-400" [size]="14" aria-hidden="true" />
+          {{ monthKpis().rowCount | number:'1.0-0' }} rows
+        </span>
+      </div>
+    </ng-template>
+
+    <p-table [value]="store.filteredMonthData()" [paginator]="true" [rows]="10" [rowsPerPageOptions]="[10, 25, 50]"
+      styleClass="p-datatable-sm p-datatable-striped p-datatable-gridlines" selectionMode="single"
+      paginatorTemplate="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink CurrentPageReport"
+      currentPageReportTemplate="Showing {first} to {last} of {totalRecords}"
+      showCurrentPageReport="true">
+      <ng-template pTemplate="header">
+        <tr class="text-xs uppercase tracking-wide text-slate-600 dark:text-slate-300">
+          <th pSortableColumn="yearTitle" class="!bg-slate-100/90 dark:!bg-slate-800/90">
+            Year <p-sortIcon field="yearTitle"></p-sortIcon>
+          </th>
+          <th pSortableColumn="monthNo" class="!bg-slate-100/90 dark:!bg-slate-800/90">
+            Month <p-sortIcon field="monthNo"></p-sortIcon>
+          </th>
+          <th pSortableColumn="totalAmount" class="!bg-slate-100/90 text-right dark:!bg-slate-800/90">
+            Amount <p-sortIcon field="totalAmount"></p-sortIcon>
+          </th>
+          <th pSortableColumn="totalTargetAmount" class="!bg-slate-100/90 text-right dark:!bg-slate-800/90">
+            Target <p-sortIcon field="totalTargetAmount"></p-sortIcon>
+          </th>
+          <th class="!bg-slate-100/90 text-right dark:!bg-slate-800/90">
+            Achieved
+          </th>
+          <th pSortableColumn="totalQty" class="!bg-slate-100/90 text-right dark:!bg-slate-800/90">
+            Quantity <p-sortIcon field="totalQty"></p-sortIcon>
+          </th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-rowData>
+        <tr [pSelectableRow]="rowData"
+          class="cursor-pointer text-slate-800 transition-colors hover:bg-cyan-50/60 dark:text-slate-200 dark:hover:bg-slate-800/80">
+          <td class="font-mono text-sm font-medium text-slate-700 dark:text-slate-300">{{ rowData.yearTitle }}</td>
+          <td class="text-slate-700 dark:text-slate-300">{{ getMonthName(rowData.monthNo) }}</td>
+          <td class="text-right tabular-nums font-semibold text-emerald-800 dark:text-emerald-200 bg-emerald-50/80 dark:bg-emerald-900/20">
+            {{ formatValue(rowData.totalAmount) }}
+          </td>
+          <td class="text-right tabular-nums font-semibold text-violet-800 dark:text-violet-200 bg-violet-50/80 dark:bg-violet-900/20">
+            {{ formatValue(rowData.totalTargetAmount ?? 0) }}
+          </td>
+          <td class="text-right tabular-nums text-orange-800 dark:text-orange-200">
+            {{ (rowData.totalTargetAmount ? (rowData.totalAmount / rowData.totalTargetAmount) * 100 : 0) | number:'1.0-0' }}%
+          </td>
+          <td class="text-right tabular-nums text-cyan-800 dark:text-cyan-200">{{ formatValue(rowData.totalQty) }}</td>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="4" class="!border-0 py-10 text-center">
+            <div class="mx-auto flex max-w-sm flex-col items-center gap-2 text-slate-500 dark:text-slate-400">
+              <span class="flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800">
+                <svg lucideInbox class="shrink-0 text-slate-400" [size]="20" aria-hidden="true" />
+              </span>
+              <p class="text-sm font-medium text-slate-600 dark:text-slate-300">No sales periods</p>
+              <p class="text-xs">Widen filters or ensure data is loaded for this view.</p>
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </p-card>
+</div>
