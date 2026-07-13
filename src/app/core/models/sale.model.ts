@@ -1,10 +1,10 @@
 export interface SaleSummary {
-  Salesman: string = '';
-  Month: string = '';
-  MainTitle: string = '';
-  SaleAmount: number;
-  TargetAmount: number;
-  TotalQuantity: number;
+  salesman: string;
+  month: string;
+  mainTitle: string;
+  saleAmount: number;
+  targetAmount: number;
+  totalQuantity: number;
 }
 export interface SaleDetail {
   SALE_DATE: string;   
