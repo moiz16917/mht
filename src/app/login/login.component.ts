@@ -3,7 +3,7 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { Router } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
-import { SecurityService } from '../shared/services';
+import { SecurityService } from '../shared/services/security.service';
 import { LogService } from '../core/services';
 
 @Component({
